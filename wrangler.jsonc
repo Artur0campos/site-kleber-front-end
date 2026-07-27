@@ -19,5 +19,8 @@
   },
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "NEXT_PUBLIC_STRAPI_URL": "https://n8n-artur-strapi.wlpas2.easypanel.host"
   }
 }
