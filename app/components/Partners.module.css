@@ -62,7 +62,6 @@
 
 .logoItem:hover {
   background-color: #ffffff;
-  border-color: #26bdb0;
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(9, 55, 51, 0.08);
 }
@@ -168,7 +167,6 @@
 }
 
 .institutionCard:hover {
-  border-color: #26bdb0;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(9, 55, 51, 0.08);
 }
