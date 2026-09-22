@@ -1,3 +1,6 @@
+/* =============================================
+   SEÇÃO PARCEIROS
+   ============================================= */
 .partnersSection {
   background-color: var(--bg-light);
   padding: 5rem 0;
@@ -15,17 +18,24 @@
   margin-bottom: 2.5rem;
 }
 
+/* Grid de parceiros (logos) */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
 }
 
+/* Para quando há apenas 1 parceiro centralizado */
+.gridSingle {
+  grid-template-columns: 220px;
+  justify-content: center;
+}
+
 .logoItem {
   position: relative;
-  background-color: #ffffff; /* Fundo branco destacado */
+  background-color: #ffffff;
   border: 1px solid rgba(25, 35, 45, 0.1);
-  height: 170px; 
+  height: 170px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -40,7 +50,6 @@
   cursor: pointer;
 }
 
-/* Logos totalmente visíveis, coloridas e bem nítidas */
 .partnerLogo {
   max-height: 100px;
   max-width: 85%;
@@ -60,10 +69,10 @@
 
 .logoItem:hover .partnerLogo {
   opacity: 1;
-  transform: scale(1.04); /* Sutil efeito de zoom na logo no hover */
+  transform: scale(1.04);
 }
 
-/* Tooltip com endereço da CM Advocacia */
+/* Tooltip com endereço */
 .addressTooltip {
   position: absolute;
   bottom: -35px;
@@ -93,10 +102,146 @@
   bottom: -42px;
 }
 
+/* =============================================
+   DIVISOR ENTRE PARCEIROS E INSTITUIÇÕES
+   ============================================= */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 3.5rem 0 1.5rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(25, 35, 45, 0.15),
+    transparent
+  );
+}
+
+.dividerLabel {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(25, 35, 45, 0.45);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* =============================================
+   SUBDIVISÃO: INSTITUIÇÕES / LINKS ÚTEIS
+   ============================================= */
+.institutionsSubtitle {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: rgba(25, 35, 45, 0.55);
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.institutionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.institutionCard {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(25, 35, 45, 0.09);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.institutionCard:hover {
+  border-color: #26bdb0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(9, 55, 51, 0.08);
+}
+
+.institutionLogoWrap {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.institutionLogo {
+  max-width: 64px;
+  max-height: 64px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.institutionCard:hover .institutionLogo {
+  transform: scale(1.06);
+}
+
+.institutionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.institutionName {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #093733;
+  letter-spacing: 0.03em;
+}
+
+.institutionLabel {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: rgba(25, 35, 45, 0.55);
+  line-height: 1.4;
+}
+
+.institutionLink {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #26bdb0;
+  letter-spacing: 0.04em;
+  margin-top: 0.3rem;
+  transition: color 0.2s ease;
+}
+
+.institutionCard:hover .institutionLink {
+  color: #1a9e93;
+}
+
+/* =============================================
+   RESPONSIVO
+   ============================================= */
 @media (max-width: 992px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
+  }
+
+  .institutionsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 
@@ -117,5 +262,24 @@
 
   .addressTooltip {
     display: none;
+  }
+
+  .gridSingle {
+    grid-template-columns: 1fr;
+  }
+
+  .institutionCard {
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .institutionLogoWrap {
+    width: 48px;
+    height: 48px;
+  }
+
+  .institutionLogo {
+    max-width: 48px;
+    max-height: 48px;
   }
 }
