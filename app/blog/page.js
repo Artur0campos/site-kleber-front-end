@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getPosts, getStrapiImageUrl } from "@/lib/strapi";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import StrapiImage from "../components/StrapiImage";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -72,22 +72,13 @@ export default async function BlogPage() {
                 >
                   <article className={styles.card}>
                     <div className={styles.cardImageWrapper}>
-                      {post.imagem ? (
-                        <Image
-                          src={post.imagem}
-                          alt={post.titulo}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw"
-                          className={styles.cardImage}
-                        />
-                      ) : (
-                        <div className={styles.cardImagePlaceholder}>
-                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
-                            <circle cx="12" cy="13" r="3"/>
-                          </svg>
-                        </div>
-                      )}
+                      <StrapiImage
+                        src={post.imagem}
+                        alt={post.titulo}
+                        sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw"
+                        className={styles.cardImage}
+                        placeholderClassName={styles.cardImagePlaceholder}
+                      />
                       <div className={styles.cardImageOverlay} />
                     </div>
 

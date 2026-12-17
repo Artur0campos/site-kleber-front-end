@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostByDocumentId, getStrapiImageUrl } from "@/lib/strapi";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import StrapiImage from "../../components/StrapiImage";
 import styles from "./page.module.css";
 
 export async function generateMetadata({ params }) {
@@ -57,18 +57,15 @@ export default async function BlogPostPage({ params }) {
       <main className={styles.postPage}>
         {/* Hero com imagem de capa */}
         <div className={styles.heroWrapper}>
-          {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt={titulo}
-              fill
-              sizes="100vw"
-              className={styles.heroImage}
-              priority
-            />
-          ) : (
-            <div className={styles.heroPlaceholder} />
-          )}
+          <StrapiImage
+            src={imageUrl}
+            alt={titulo}
+            sizes="100vw"
+            className={styles.heroImage}
+            placeholderClassName={styles.heroPlaceholder}
+            showIcon={false}
+            priority
+          />
           <div className={styles.heroOverlay} />
         </div>
 
